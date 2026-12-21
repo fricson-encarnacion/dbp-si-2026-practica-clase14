@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de productos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .barra { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+    .acciones { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .secundario { background:#455a64; }
+    .panel { margin:1rem 0; }
+    .oculto { display:none !important; }
+    .mensaje { min-height:1.5rem; font-weight:600; }
+    .producto-info { flex:1 1 12rem; }
+    .ayuda { color:#52606d; font-size:.9rem; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="barra">
+      <h1>Catálogo de productos</h1>
+      <nav class="acciones" aria-label="Navegación principal">
+        <button type="button" class="secundario" id="btn-inicio">Inicio</button>
+        <button type="button" class="secundario" id="btn-login">Iniciar sesión</button>
+        <button type="button" class="secundario" id="btn-registro">Registrarse</button>
+        <button type="button" class="oculto" id="btn-logout">Cerrar sesión</button>
+      </nav>
+    </header>
+
+    <p id="sesion-usuario" class="ayuda" aria-live="polite">No has iniciado sesión.</p>
+
+    <section id="vista-inicio" class="panel">
+      <h2>Bienvenido</h2>
+      <p>Consulta los productos disponibles. Para agregar, editar o eliminar productos debes iniciar sesión con una cuenta de administrador.</p>
+      <div class="acciones">
+        <button type="button" id="inicio-login">Iniciar sesión</button>
+        <button type="button" class="secundario" id="inicio-registro">Crear una cuenta</button>
+        <button type="button" class="secundario" id="inicio-catalogo">Ver catálogo</button>
+      </div>
+    </section>
+
+    <section id="vista-login" class="panel oculto">
+      <h2>Iniciar sesión</h2>
+      <form id="form-login">
+        <label for="login-correo">Correo electrónico</label>
+        <input type="email" id="login-correo" name="correo" autocomplete="email" required>
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        <button type="submit">Ingresar</button>
+      </form>
+      <p id="estado-login" class="mensaje" role="status"></p>
+      <p class="ayuda">¿No tienes cuenta? <a href="#" id="link-registro">Regístrate aquí</a>.</p>
+    </section>
+
+    <section id="vista-registro" class="panel oculto">
+      <h2>Crear cuenta</h2>
+      <form id="form-registro">
+        <label for="registro-nombre">Nombre</label>
+        <input type="text" id="registro-nombre" name="nombre" autocomplete="name" required>
+        <label for="registro-correo">Correo electrónico</label>
+        <input type="email" id="registro-correo" name="correo" autocomplete="email" required>
+        <label for="registro-password">Contraseña (mínimo 8 caracteres)</label>
+        <input type="password" id="registro-password" name="password" minlength="8" autocomplete="new-password" required>
+        <button type="submit">Registrarme</button>
+      </form>
+      <p id="estado-registro" class="mensaje" role="status"></p>
+      <p class="ayuda">¿Ya tienes cuenta? <a href="#" id="link-login">Inicia sesión</a>.</p>
+    </section>
+
+    <section id="vista-catalogo" class="panel">
+      <h2>Productos</h2>
+      <p id="permiso-admin" class="ayuda">Inicia sesión como administrador para gestionar productos.</p>
+      <form id="form-producto" class="oculto">
+        <input type="hidden" id="producto-id">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <label for="descripcion">Descripción</label>
+        <input type="text" id="descripcion" name="descripcion">
+        <label for="precio">Precio (USD)</label>
+        <input type="number" id="precio" name="precio" required min="0" step="0.01">
+        <div class="acciones">
+          <button type="submit" id="btn-guardar">Guardar producto</button>
+          <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+        </div>
+      </form>
+      <p id="estado" class="mensaje" role="status"></p>
+      <ul id="lista-productos"></ul>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

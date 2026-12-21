@@ -1,0 +1,14 @@
+### Login (guarda la respuesta con el nombre "login")
+# @name login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+{ "correo": "admin@email.com", "password": "admin12345" }
+### Sin token → 401
+POST http://localhost:3000/api/productos
+Content-Type: application/json
+{ "nombre": "Sombrero fino", "precio": 45 }
+### Con token de admin → 201
+POST http://localhost:3000/api/productos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+{ "nombre": "Sombrero fino", "precio": 45 }

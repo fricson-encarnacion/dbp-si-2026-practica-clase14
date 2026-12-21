@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env}
+      ADMIN_CORREO: ${ADMIN_CORREO:?Define ADMIN_CORREO en .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD en .env}
+      DB_RUTA: /app/datos/datos.db
+    volumes:
+      - datos-app:/app/datos
+volumes:
+  datos-app:

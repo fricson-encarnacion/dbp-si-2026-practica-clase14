@@ -1,0 +1,48 @@
+# ==========================================
+# Dependencias de Node.js
+# ==========================================
+node_modules/
+
+# ==========================================
+# Cobertura de pruebas automatizadas (Jest)
+# ==========================================
+coverage/
+
+# ==========================================
+# Variables de entorno y credenciales
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Bases de datos SQLite
+# ==========================================
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Archivos de registro y depuración
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Archivos temporales del sistema operativo
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+
+# ==========================================
+# Configuraciones locales del editor
+# ==========================================
+.vscode/
+.idea/
