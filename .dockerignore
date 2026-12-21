@@ -1,8 +1,39 @@
-node_modules
-npm-debug.log
-*.db
-.git
+# Dependencias locales
+node_modules/
+
+# Pruebas automatizadas
+tests/
+coverage/
+
+# Control de versiones
+.git/
+.gitignore
+
+# Variables de entorno y credenciales
 .env
 .env.*
-tests
-coverage
+
+# Bases de datos locales
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Registros y archivos temporales
+*.log
+npm-debug.log*
+*.tmp
+
+# Configuración del editor
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archivos de pruebas HTTP
+pruebas.http
